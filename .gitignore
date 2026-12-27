@@ -16,6 +16,6 @@ src
 !13-disable-hardware-acceleration.patch
 !15-sync-theme.patch
 !16-custom-theme.patch
-!99-*.patch
+!9*.patch
 /tests/.runtime/
 /tests/**/__pycache__/
