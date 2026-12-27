@@ -1,19 +1,16 @@
 # Deezer Arch Linux package
 
-These files are build instructions for the Arch Linux build system how to create an installable Deezer package for the desktop application. However, the patches are not specific to Archlinux, and can be used for other Linux environments.
+This repository builds the Deezer desktop app as an Arch Linux package. The build extracts the app from Deezer's Windows installer and applies a series of patches.
 
 For Windows, Deezer distributes a version of the Electron run time (Windows binary) and the source code of their application itself. The build process of this package extracts the application source from the Windows installer.
 
 This package applies several patches for:
 
-- Compatibility with newer Electron versions
-- Compatibility with a Linux environment in general.
-- Fixing bugs
-
-Deezer 8.0.10 runs on Electron 44 with tray controls, smaller windows, and
-five-percent volume steps when scrolling over the volume button or slider.
-MPRIS provides metadata, playback controls, seeking, volume, shuffle, repeat,
-and window activation as the `deezer` player.
+- Linux compatibility and desktop integration, including tray and MPRIS controls.
+- Responsive window sizing and mouse-wheel volume control.
+- Theme synchronization and custom CSS themes.
+- Offline playback and an in-app reload shortcut.
+- Optional logging, notification, animation, and hardware-acceleration controls.
 
 To install on Arch Linux, use your favourite AUR helper or build manually with:
 ```
@@ -26,38 +23,43 @@ makepkg -si
 
 | Option | Description |
 | :--- | :--- |
-| `--start-in-tray` | Start the app in the tray (see [patch](https://github.com/aunetx/deezer-linux/blob/master/patches/01-start-in-tray.patch)) |
-| `--disable-systray` | Quit the app when the window is closed (see [patch](./02-start-without-tray.patch)) |
-| `--keep-kernel` | Report the actual numeric kernel version instead of `6.4.0` (see [patch](./04-remove-os-information.patch)) <br> *This feature impacts privacy.* |
-| `--hide-offline-banner` | Hide the "Application is offline" banner that appears when using a VPN or DNS blocker (see [patch](./08-hide-offline-banner.patch)) |
-| `--disable-animations` | Disable animations (see [patch](./09-disable-animations.patch)) |
-| `--disable-notifications` | Disable notifications (see [patch](./10-disable-notifications.patch)) |
-| `--sync-theme` | Sync the app's theme (dark/light) to the OS theme (see [patch](./15-sync-theme.patch)) |
-| `--custom-theme=<name-or-path>` | Load a packaged theme by filename or a CSS file by path; reload it when the file changes (see [patch](./16-custom-theme.patch)) |
-| `--disable-hardware-acceleration` | Disable hardware acceleration (useful for systems with GPU issues) (see [patch](./13-disable-hardware-acceleration.patch)) |
-| `--log-level=<level>` | Set the log level (`silly`,`debug`,`verbose`,`info`,`warn`,`error`) (see [patch](https://github.com/aunetx/deezer-linux/blob/master/patches/06-control-log-level.patch)) |
+| `--start-in-tray` | Start the app in the tray (see [patch](https://github.com/aunetx/deezer-linux/blob/22b2b8e1c041ff8d74d76288c8a708c7b73fa136/patches/01-start-in-tray.patch)) |
+| `--disable-systray` | Quit the app when the window is closed (see [patch](https://github.com/aunetx/deezer-linux/blob/22b2b8e1c041ff8d74d76288c8a708c7b73fa136/patches/02-start-without-tray.patch)) |
+| `--keep-kernel` | Report the actual numeric kernel version instead of `6.4.0` (see [patch](https://github.com/aunetx/deezer-linux/blob/22b2b8e1c041ff8d74d76288c8a708c7b73fa136/patches/04-remove-os-information.patch)) <br> *This feature impacts privacy.* |
+| `--hide-offline-banner` | Hide the "Application is offline" banner that appears when using a VPN or DNS blocker (see [patch](https://github.com/aunetx/deezer-linux/blob/22b2b8e1c041ff8d74d76288c8a708c7b73fa136/patches/08-hide-offline-banner.patch)) |
+| `--disable-animations` | Disable animations (see [patch](https://github.com/aunetx/deezer-linux/blob/22b2b8e1c041ff8d74d76288c8a708c7b73fa136/patches/09-disable-animations.patch)) |
+| `--disable-notifications` | Disable notifications (see [patch](https://github.com/aunetx/deezer-linux/blob/22b2b8e1c041ff8d74d76288c8a708c7b73fa136/patches/10-disable-notifications.patch)) |
+| `--sync-theme` | Sync the app's theme (dark/light) to the OS theme (see [patch](https://github.com/aunetx/deezer-linux/blob/22b2b8e1c041ff8d74d76288c8a708c7b73fa136/patches/15-sync-theme.patch)) |
+| `--custom-theme=<name-or-path>` | Load a packaged theme by filename or a CSS file by path; reload it when the file changes (see [patch](https://github.com/aunetx/deezer-linux/blob/22b2b8e1c041ff8d74d76288c8a708c7b73fa136/patches/16-custom-theme.patch)) |
+| `--disable-hardware-acceleration` | Disable hardware acceleration (useful for systems with GPU issues; see [patch](https://github.com/aunetx/deezer-linux/blob/22b2b8e1c041ff8d74d76288c8a708c7b73fa136/patches/13-disable-hardware-acceleration.patch)) |
+| `--log-level=<level>` | Set the log level (`silly`,`debug`,`verbose`,`info`,`warn`,`error`) (see [patch](https://github.com/aunetx/deezer-linux/blob/22b2b8e1c041ff8d74d76288c8a708c7b73fa136/patches/06-control-log-level.patch)) |
 | `--enable-wayland-ime` | Enable IME keyboard support on Wayland (use with `--ozone-platform-hint=auto --wayland-text-input-version=3`) |
+
+| Shortcut or behavior | Description |
+| :--- | :--- |
+| `Ctrl`+`R` or View → Reload | Reload the Deezer page without restarting the app (see [patch](https://github.com/aunetx/deezer-linux/blob/22b2b8e1c041ff8d74d76288c8a708c7b73fa136/patches/19-reload-page.patch)) |
+| Offline playback | Previously downloaded tracks remain available offline. If the startup connection check fails, Deezer opens the downloads library instead of a page that cannot load (see [patch](https://github.com/aunetx/deezer-linux/blob/22b2b8e1c041ff8d74d76288c8a708c7b73fa136/patches/18-offline-downloads.patch)) |
 
 | Environment variable | Options | Description |
 | :--- | :--- | :--- |
-| `DZ_START_IN_TRAY` | `yes`,`no` | Start the app in the tray (see [patch](https://github.com/aunetx/deezer-linux/blob/master/patches/01-start-in-tray.patch)) |
-| `DZ_DISABLE_SYSTRAY` | `yes`,`no` | Quit the app when the window is closed (see [patch](./02-start-without-tray.patch)) |
-| `DZ_KEEP_KERNEL` | `yes`,`no` | Report the actual numeric kernel version instead of `6.4.0` (see [patch](./04-remove-os-information.patch)) |
-| `DZ_LOG_LEVEL` | `silly`...`error` | Set the log level (see [patch](https://github.com/aunetx/deezer-linux/blob/master/patches/06-control-log-level.patch)) |
-| `DZ_HIDE_OFFLINE_BANNER` | `yes`,`no` | Hide the "Application is offline" banner (see [patch](./08-hide-offline-banner.patch)) |
-| `DZ_DISABLE_ANIMATIONS` | `yes`,`no` | Disable animations (see [patch](./09-disable-animations.patch)) |
-| `DZ_DISABLE_NOTIFICATIONS` | `yes`,`no` | Disable notifications (see [patch](./10-disable-notifications.patch)) |
+| `DZ_START_IN_TRAY` | `yes`,`no` | Start the app in the tray (see [patch](https://github.com/aunetx/deezer-linux/blob/22b2b8e1c041ff8d74d76288c8a708c7b73fa136/patches/01-start-in-tray.patch)) |
+| `DZ_DISABLE_SYSTRAY` | `yes`,`no` | Quit the app when the window is closed (see [patch](https://github.com/aunetx/deezer-linux/blob/22b2b8e1c041ff8d74d76288c8a708c7b73fa136/patches/02-start-without-tray.patch)) |
+| `DZ_KEEP_KERNEL` | `yes`,`no` | Report the actual numeric kernel version instead of `6.4.0` (see [patch](https://github.com/aunetx/deezer-linux/blob/22b2b8e1c041ff8d74d76288c8a708c7b73fa136/patches/04-remove-os-information.patch)) |
+| `DZ_LOG_LEVEL` | `silly`...`error` | Set the log level (see [patch](https://github.com/aunetx/deezer-linux/blob/22b2b8e1c041ff8d74d76288c8a708c7b73fa136/patches/06-control-log-level.patch)) |
+| `DZ_HIDE_OFFLINE_BANNER` | `yes`,`no` | Hide the "Application is offline" banner (see [patch](https://github.com/aunetx/deezer-linux/blob/22b2b8e1c041ff8d74d76288c8a708c7b73fa136/patches/08-hide-offline-banner.patch)) |
+| `DZ_DISABLE_ANIMATIONS` | `yes`,`no` | Disable animations (see [patch](https://github.com/aunetx/deezer-linux/blob/22b2b8e1c041ff8d74d76288c8a708c7b73fa136/patches/09-disable-animations.patch)) |
+| `DZ_DISABLE_NOTIFICATIONS` | `yes`,`no` | Disable notifications (see [patch](https://github.com/aunetx/deezer-linux/blob/22b2b8e1c041ff8d74d76288c8a708c7b73fa136/patches/10-disable-notifications.patch)) |
 | `DZ_DEVTOOLS` | `yes`,`no` | Enable the developer console (ctrl+shift+i) |
-| `DZ_SYNC_THEME` | `yes`,`no` | Sync the app's theme to the OS theme (see [patch](./15-sync-theme.patch)) |
-| `DZ_CUSTOM_THEME` | `theme.css` or `/path/to/theme.css` | Load a packaged theme or custom CSS file and reload it when the file changes (see [patch](./16-custom-theme.patch)) |
-| `DZ_DISABLE_HARDWARE_ACCELERATION` | `yes`,`no` | Disable hardware acceleration (see [patch](./13-disable-hardware-acceleration.patch)) |
+| `DZ_SYNC_THEME` | `yes`,`no` | Sync the app's theme to the OS theme (see [patch](https://github.com/aunetx/deezer-linux/blob/22b2b8e1c041ff8d74d76288c8a708c7b73fa136/patches/15-sync-theme.patch)) |
+| `DZ_CUSTOM_THEME` | `theme.css` or `/path/to/theme.css` | Load a packaged theme or custom CSS file and reload it when the file changes (see [patch](https://github.com/aunetx/deezer-linux/blob/22b2b8e1c041ff8d74d76288c8a708c7b73fa136/patches/16-custom-theme.patch)) |
+| `DZ_DISABLE_HARDWARE_ACCELERATION` | `yes`,`no` | Disable hardware acceleration (see [patch](https://github.com/aunetx/deezer-linux/blob/22b2b8e1c041ff8d74d76288c8a708c7b73fa136/patches/13-disable-hardware-acceleration.patch)) |
 | `DZ_TRAY_ICON` | `/path/to/icon` | Force a custom icon path for the systray (see [patch](./99-systray-icon.patch)) |
 
 ## Custom themes
 
 Themes are CSS files loaded when Deezer runs. The app watches the selected file
 and applies saved changes without a restart. These instructions are adapted from
-[deezer-linux](https://github.com/aunetx/deezer-linux/blob/fcf1972d0c2195a78d92306b5a2ddadd1965e714/README.md#custom-themes).
+[deezer-linux](https://github.com/aunetx/deezer-linux/blob/22b2b8e1c041ff8d74d76288c8a708c7b73fa136/README.md#custom-themes).
 
 ### Packaged themes
 
